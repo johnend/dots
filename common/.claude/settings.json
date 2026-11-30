@@ -204,7 +204,7 @@
       "mcp__FD-Github__request_copilot_review"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {
