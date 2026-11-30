@@ -68,7 +68,17 @@ Prioritise:
 4. Violations of project conventions (from step 2)
 5. Readability, naming, structure
 
-### 5. Output the review
+### 5. Clarity pass
+
+Before printing anything, draft the header prose and every finding's comment, then run that draft through the `clarity` skill in rewrite mode (in Claude, invoke it; in Codex, read `~/.ai/skills/clarity/SKILL.md`, `references/edit.md`, and the Messages section of `references/medium.md`). Treat each comment as a short message to the PR author.
+
+- Rewrite only the prose: the Summary, Overall assessment, Test coverage, Already flagged lines, and each finding's comment body.
+- Leave `file:line` references, categories, severities, code snippets, box headers and rules unchanged.
+- Never change a technical claim, its certainty, or its scope. Keep "I think" and "I found this by reading the code, not running it" hedges when they state real uncertainty.
+- Keep suggestions, nits and questions phrased as questions, per the Tone rule below.
+- One pass, then stop. Don't print clarity's change note; output only the finished review.
+
+### 6. Output the review
 
 Output the review directly as formatted text in your response. **Do NOT enter plan mode or use planning/task tools.**
 
@@ -138,6 +148,6 @@ If the PR is clean, skip the findings section and add a single line stating that
 - Output the review as text in your response — not as a plan, not as tasks.
 - Keep descriptions concise — one or two lines per finding.
 - Always include `file:line` references.
-- **Tone**: Frame suggestions and nits as short questions, not prescriptive statements. Raise the concern, ask if it's worth addressing, and give the author an easy out. Avoid lecturing or over-explaining — the user will be pasting these as-is and wants them to read naturally as peer feedback, not AI output. Do the reader pass from **Writing for People** in AGENTS.md on each comment.
+- **Tone**: Frame suggestions and nits as short questions, not prescriptive statements. Raise the concern, ask if it's worth addressing, and give the author an easy out. Avoid lecturing or over-explaining — the user will be pasting these as-is and wants them to read naturally as peer feedback, not AI output. The step 5 clarity pass is where this gets enforced, together with **Writing for People** in AGENTS.md.
 - Flag uncertainty: if you're unsure about a finding, frame it as a question rather than a statement.
 - Consider the PR holistically: does the change make sense as a unit? Is it too large? Should it be split?
