@@ -15,3 +15,4 @@ Read before substantial discovery or composing patches, especially across multip
 - Keep combined discovery output below the tool budget, including search results.
 - Omit empty patch hunks; they can invalidate all edits in a patch.
 - Avoid duplicate context hunks when composing a single-file patch.
+- File-writing tool parameters decode `\uXXXX` to the character; to write a literal escape (e.g. in Java `.properties` docs), double the backslash or fix it with a script, then grep to confirm.
