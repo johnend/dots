@@ -20,7 +20,10 @@ Read before substantial shell commands, Git remote operations, filesystem change
 - Before each commit in a series, check `git diff --cached --stat`: changes staged earlier (e.g. by `git rm`) are swept into whichever commit comes next.
 - `git add -p` is unavailable (no interactive input). To split one file across commits, write the intermediate content to scratch, then `git hash-object -w` and `git update-index --cacheinfo 100644,<blob>,<path>`; lint-staged keeps the unstaged remainder.
 - Sandbox blocks DNS (`dig` times out); retry lookups unsandboxed.
+- Sandboxed process substitution (`diff <(cmd) <(cmd)`) fails with `/dev/fd/N: Operation not permitted`; write each side to `$TMPDIR` files and diff those.
+- To check whether a branch would conflict without checkout or writing objects, use legacy `git merge-tree <merge-base> <ours> <theirs>` and grep for `<<<<<<<`; also grep the merged hunks for calls to code the other side deleted, since a clean text merge can still fail to compile.
 - Sandboxed `tsx` dev servers fail with `EPERM` on `listen` (IPC pipe); run unsandboxed. Unsandboxed `$TMPDIR` is `/var/folders/...`, not the sandbox temp dir, so read its logs unsandboxed too.
 - Verify live symlinks before interpreting Stow simulation errors as broken links.
 - Bash tool runs zsh: `$var` doesn't word-split; use `${=var}` or literal commands.
+- zsh reads `$var:` followed by a letter as a history modifier (`$REF:refer/...` becomes `$REF` minus extension plus `efer/...`); brace it: `git show "${REF}:path"`.
 - macOS `/bin/bash` is 3.2: no `BASHPID`, `mapfile` or associative arrays.
